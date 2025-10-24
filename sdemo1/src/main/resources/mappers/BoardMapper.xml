@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.mjw.sdemo1.mapper.BoardMapper">
+    <select id="boardList" resultType="org.mjw.sdemo1.dto.BoardDTO">
+        select * from tblboard
+    </select>
+    <select id="getBoard" resultType="org.mjw.sdemo1.dto.BoardDTO">
+        select * from tblboard where bno=#{bno}
+    </select>
+    <insert id="insertBoard">
+        insert into tblboard(title, content, author) values(#{title},#{content},#{author})
+    </insert>
+    <update id="updateBoard">
+        update tblboard set title = #{title}, content = #{content}, author = #{author} where bno = #{bno}
+    </update>
+    <delete id="deleteBoard">
+        delete from tblboard where bno=#{bno}
+    </delete>
+</mapper>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.mjw.sdemo1.mapper.MemberMapper">
+    <select id="memberList" resultType="org.mjw.sdemo1.dto.MemberDTO">
+        select * from tblmember
+    </select>
+    <select id="getMember" resultType="org.mjw.sdemo1.dto.MemberDTO">
+        select * from tblmember where mno=#{mno}
+    </select>
+    <insert id="insertMember">
+        insert into tblmember(username, pass, name) values(#{username},#{pass},#{name})
+    </insert>
+    <update id="updateMember">
+        update tblmember set username = #{username}, pass = #{pass}, name = #{name} where mno = #{mno}
+    </update>
+    <delete id="deleteMember">
+        delete from tblmember where mno=#{mno}
+    </delete>
+</mapper>
